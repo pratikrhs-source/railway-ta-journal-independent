@@ -1,0 +1,6 @@
+{
+  "name": "RAILWAY S&T – TRAVELLING ALLOWANCE JOURNAL GENERATOR",
+  "description": "Offline-capable mobile-first Indian Railways S&T Travelling Allowance Journal (GA-31) generator with bilingual English and Hindi two-page A4 landscape PDF output.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
