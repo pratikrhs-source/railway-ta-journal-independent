@@ -53,7 +53,17 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return assetLoader.shouldInterceptRequest(request.getUrl());
+                Uri requestUri = request.getUrl();
+                String requestPath = requestUri.getPath();
+                // Vite builds root-relative URLs such as /assets/app-xxxxx.js.
+                // The app is bundled under Android assets/www/, so map every
+                // root-relative request into that bundled web root.
+                if (requestPath != null && !requestPath.startsWith("/assets/www/")) {
+                    String bundledPath = "/assets/www" +
+                        (requestPath.startsWith("/") ? requestPath : "/" + requestPath);
+                    requestUri = requestUri.buildUpon().encodedPath(bundledPath).build();
+                }
+                return assetLoader.shouldInterceptRequest(requestUri);
             }
 
             @Override
