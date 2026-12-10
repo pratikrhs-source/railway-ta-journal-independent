@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
 
       - name: Install web dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build standalone web app
         run: npm run build
